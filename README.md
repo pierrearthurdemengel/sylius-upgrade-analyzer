@@ -229,6 +229,8 @@ The report tells you *what* has to change and *how long* it should take. If you 
 
 **[Get a free migration diagnosis](https://creation-site-pro.fr/en/sylius-2-upgrade?utm_source=analyzer-readme)**
 
+Coming to Sylius from another platform, or connecting it to an ERP? The same method applies: [Magento 2 to Sylius migration](https://creation-site-pro.fr/en/magento-to-sylius-migration?utm_source=analyzer-readme), [PrestaShop to Sylius migration](https://creation-site-pro.fr/en/prestashop-to-sylius-migration?utm_source=analyzer-readme), [Sylius ERP integration](https://creation-site-pro.fr/en/sylius-erp-integration?utm_source=analyzer-readme). Free guides (slides, PDF and text, CC BY 4.0): [sylius-ecommerce-guides](https://github.com/pierrearthurdemengel/sylius-ecommerce-guides).
+
 ---
 
 ## Usage
