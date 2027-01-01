@@ -193,11 +193,17 @@ docker run --rm -v "$PWD:/project" --user "$(id -u):$(id -g)" ghcr.io/pierrearth
 
 ### Standalone PHAR
 
-A single file, no dependency to install. Needs PHP 8.2+ on the machine running it, not in the audited project. PDF output is not available from the PHAR (use Docker for PDF).
+A single file, no dependency to install. Needs PHP 8.2+ on the machine running it, not in the audited project.
 
 ```bash
 curl -LO https://github.com/pierrearthurdemengel/sylius-upgrade-analyzer/releases/latest/download/sylius-upgrade-analyzer.phar
 php sylius-upgrade-analyzer.phar sylius-upgrade:analyze /path/to/project
+```
+
+PDF export is included in PHARs built from this branch. It needs a writable system temporary directory for the bundled fonts and stylesheet. Older releases require Docker or Composer for PDF output.
+
+```bash
+php sylius-upgrade-analyzer.phar sylius-upgrade:analyze /path/to/project --format=pdf --output=report.pdf
 ```
 
 ### Global Composer install

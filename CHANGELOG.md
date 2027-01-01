@@ -7,6 +7,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+- L'archive PHAR autonome génère aussi des rapports PDF avec `--format=pdf --output=rapport.pdf`. Les polices et la feuille de style sont extraites dans un répertoire temporaire propre au rapport, puis supprimées après le rendu
+
+### Changed
+- Le parseur HTML `masterminds/html5` inclus avec dompdf passe de 2.12.0 à 2.15.1 dans le fichier de verrouillage et les distributions autonomes
+
 ### Fixed
 - Les templates sont parcourus dans le même ordre sous Linux et sous Windows. Quand un même template est dupliqué entre deux thèmes, le rapport compte désormais toujours le même exemplaire ; le total d'heures, lui, ne changeait pas
 

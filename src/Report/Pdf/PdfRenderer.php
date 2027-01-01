@@ -32,15 +32,6 @@ final class PdfRenderer
      */
     public function render(string $html): string
     {
-        // dompdf s'appuie sur realpath(), sans effet sur les chemins phar:// : il ne peut pas
-        // fonctionner depuis l'archive autonome, qui oriente donc vers l'image Docker.
-        if (\Phar::running() !== '') {
-            throw new PdfGenerationException(
-                'Le format PDF n\'est pas disponible depuis l\'archive PHAR. Utilisez l\'image Docker '
-                . '(ghcr.io/pierrearthurdemengel/sylius-upgrade-analyzer) ou une installation Composer.',
-            );
-        }
-
         if (!$this->isAvailable()) {
             throw new PdfGenerationException(
                 'La génération PDF nécessite dompdf. Installez-le avec : composer require --dev dompdf/dompdf',
@@ -52,10 +43,27 @@ final class PdfRenderer
         // Le rapport est entièrement autonome : aucune ressource distante ne doit être chargée.
         $options->setIsRemoteEnabled(false);
         $options->setIsPhpEnabled(false);
-        // Dans l'archive PHAR et l'image Docker, le dossier de dompdf est en lecture seule :
-        // le cache des metriques de polices est donc ecrit dans le repertoire temporaire.
+
+        $file = (new \ReflectionClass(Dompdf::class))->getFileName();
+        if ($file !== false && str_starts_with($file, 'phar://')) {
+            $resources = new PharDompdfResources();
+            try {
+                $resources->configure($options, dirname($file, 2));
+
+                return $this->renderDocument($html, $options);
+            } finally {
+                $resources->remove();
+            }
+        }
+
+        // Dans l'image Docker, le répertoire de dompdf est en lecture seule.
         $options->setFontCache($this->writableCacheDirectory());
 
+        return $this->renderDocument($html, $options);
+    }
+
+    private function renderDocument(string $html, Options $options): string
+    {
         $dompdf = new Dompdf($options);
         $dompdf->setPaper('A4', 'portrait');
 
