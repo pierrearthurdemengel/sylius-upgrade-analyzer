@@ -44,7 +44,18 @@ foreach ($files as $file) {
         continue;
     }
 
-    $phar->addFile($file->getPathname(), $relativePath);
+    if ($relativePath === 'vendor/dompdf/dompdf/src/Dompdf.php') {
+        // dompdf 3.1.6 lit VERSION dans son constructeur, avant le rendu. Le flux phar://
+        // sait lire ce fichier directement, mais realpath() renvoie false dans une archive.
+        $contents = (string) file_get_contents($file->getPathname());
+        $phar->addFromString($relativePath, str_replace(
+            "realpath(__DIR__ . '/../VERSION')",
+            "__DIR__ . '/../VERSION'",
+            $contents,
+        ));
+    } else {
+        $phar->addFile($file->getPathname(), $relativePath);
+    }
     $count++;
 }
 

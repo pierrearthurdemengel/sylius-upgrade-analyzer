@@ -21,6 +21,6 @@ composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scri
 # Versions epinglees, identiques a celles auditees dans composer.lock.
 composer require --no-interaction --no-progress --prefer-dist --no-scripts --update-no-dev \
     dompdf/dompdf:3.1.6 dompdf/php-font-lib:1.0.2 dompdf/php-svg-lib:1.0.2 \
-    masterminds/html5:2.12.0 sabberworm/php-css-parser:9.5.0
+    masterminds/html5:2.15.1 sabberworm/php-css-parser:9.5.0
 
 composer dump-autoload --no-dev --classmap-authoritative --no-interaction
